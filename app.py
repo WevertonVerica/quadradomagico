@@ -36,14 +36,22 @@ if "board" not in st.session_state:
     st.session_state.board[0][N // 2] = 1
 
 def clear_board():
-    st.session_state.board = [[None for _ in range(N)] for _ in range(N)]
-    st.session_state.board[0][N // 2] = 1
-    # Remove os valores dos widgets para que as casas também sejam limpas
+    # Limpa todas as casas do tabuleiro
     for r in range(N):
         for c in range(N):
+            if r == 0 and c == N // 2:
+                continue
+
             key = f"cell_{r}_{c}"
-            if key in st.session_state:
-                del st.session_state[key]
+
+            # Limpa o valor armazenado no widget
+            st.session_state[key] = None
+
+    # Mantém o número 1 fixo
+    st.session_state.board = [
+        [None for _ in range(N)] for _ in range(N)
+    ]
+    st.session_state.board[0][N // 2] = 1
 
 def get_board():
     values = []
