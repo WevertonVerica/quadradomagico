@@ -6,7 +6,7 @@ MAGIC_SUM = 175
 st.set_page_config(page_title="Quadrado Mágico 7x7", layout="wide")
 
 st.title("🔢 Quadrado Mágico 7×7")
-st.caption("Preencha as casas com os números de 2 a 49. Cada linha, coluna e diagonal principal deve somar 175.")
+st.caption("Preencha as casas com os números de 2 a 49. As somas de cada linha, coluna e diagonal principal devem possuir o mesmo valor.")
 
 # Inicializa os valores no estado da sessão
 if "board" not in st.session_state:
@@ -90,7 +90,6 @@ with board_cols[0]:
 
 with board_cols[1]:
     st.markdown("### Objetivo")
-    st.metric("Soma mágica", MAGIC_SUM)
     st.write("Use cada número de 1 a 49 uma única vez.")
 
 st.divider()
