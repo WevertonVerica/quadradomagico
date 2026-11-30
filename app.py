@@ -5,6 +5,28 @@ MAGIC_SUM = 175
 
 st.set_page_config(page_title="Quadrado Mágico 7x7", layout="wide")
 
+st.markdown("""
+<style>
+
+/* Remove os botões de limpar, diminuir e aumentar */
+div[data-testid="stNumberInput"] button {
+    display: none !important;
+}
+
+/* Remove as setinhas padrão do campo numérico */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 st.title("🔢 Quadrado Mágico 7×7")
 st.caption("Preencha as casas com os números de 2 a 49. As somas de cada linha, coluna e diagonal principal devem possuir o mesmo valor.")
 
